@@ -1,0 +1,115 @@
+.categories-section {
+    position: relative;
+    background-color: transparent;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.category-card {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    transition: all var(--transition-normal);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    z-index: 0;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(124, 58, 237, 0.4);
+    box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.2);
+}
+
+.category-card:hover::before {
+    opacity: 1;
+}
+
+.cat-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    transition: all var(--transition-normal);
+    position: relative;
+    z-index: 1;
+}
+
+.category-card:hover .cat-icon {
+    background: var(--gradient-btn);
+    color: white;
+}
+
+.cat-info {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.cat-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-body);
+}
+
+.cat-info p {
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+}
+
+.cat-arrow {
+    color: var(--text-tertiary);
+    font-size: 1.25rem;
+    transition: all var(--transition-normal);
+    opacity: 0;
+    transform: translateX(-10px);
+    position: relative;
+    z-index: 1;
+}
+
+.category-card:hover .cat-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--text-primary);
+}
+
+@media (max-width: 1200px) {
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
